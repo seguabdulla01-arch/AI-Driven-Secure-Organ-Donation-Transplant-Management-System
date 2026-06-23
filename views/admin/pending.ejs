@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pending Approvals | Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="/admin/dashboard"><i class="fas fa-shield-alt"></i> Admin Panel</a>
+  <div class="nav-links">
+    <a href="/admin/pending" class="active"><i class="fas fa-clock"></i> Pending</a>
+    <a href="/admin/donors"><i class="fas fa-user-plus"></i> Donors</a>
+    <a href="/admin/recipients"><i class="fas fa-user"></i> Recipients</a>
+    <a href="/admin/hospitals"><i class="fas fa-hospital"></i> Hospitals</a>
+    <a href="/admin/consents"><i class="fas fa-file-signature"></i> Consents</a>
+    <a href="/admin/matches"><i class="fas fa-people-arrows"></i> Matches</a>
+    <a href="/admin/logout" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</nav>
+
+<div class="content-area">
+  <% if (success && success.length) { %><div class="alert alert-success"><%= success %></div><% } %>
+  <% if (error && error.length) { %><div class="alert alert-danger"><%= error %></div><% } %>
+
+  <!-- Pending Hospitals -->
+  <div class="page-title"><i class="fas fa-hospital"></i> Pending Hospital Registrations</div>
+  <div class="card" style="margin-bottom:28px">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Type</th><th>City</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% if (hospitals.length === 0) { %>
+            <tr><td colspan="7" class="no-data">No pending hospital registrations</td></tr>
+          <% } %>
+          <% hospitals.forEach((h, i) => { %>
+          <tr>
+            <td><%= i+1 %></td>
+            <td><strong><%= h.name %></strong></td>
+            <td><%= h.email %></td>
+            <td><%= h.phone %></td>
+            <td><%= h.hospital_type %></td>
+            <td><%= h.city %>, <%= h.state %></td>
+            <td>
+              <form action="/admin/approve/hospital/<%= h.id %>" method="POST" style="display:inline">
+                <button class="btn btn-success btn-sm"><i class="fas fa-check"></i> Approve</button>
+              </form>
+              <form action="/admin/reject/hospital/<%= h.id %>" method="POST" style="display:inline">
+                <button class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Reject</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pending Donors -->
+  <div class="page-title"><i class="fas fa-user-plus"></i> Pending Donor Registrations</div>
+  <div class="card" style="margin-bottom:28px">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Blood Group</th><th>Organ</th><th>Medical Info</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% if (donors.length === 0) { %>
+            <tr><td colspan="7" class="no-data">No pending donor registrations</td></tr>
+          <% } %>
+          <% donors.forEach((d, i) => { %>
+          <tr>
+            <td><%= i+1 %></td>
+            <td><strong><%= d.name %></strong></td>
+            <td><%= d.email %></td>
+            <td><span class="badge badge-approved"><%= d.blood_group %></span></td>
+            <td><%= d.organ_to_donate %></td>
+            <td><%= d.medical_info %></td>
+            <td>
+              <form action="/admin/approve/donor/<%= d.id %>" method="POST" style="display:inline">
+                <button class="btn btn-success btn-sm"><i class="fas fa-check"></i> Approve</button>
+              </form>
+              <form action="/admin/reject/donor/<%= d.id %>" method="POST" style="display:inline">
+                <button class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Reject</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pending Recipients -->
+  <div class="page-title"><i class="fas fa-user"></i> Pending Recipient Registrations</div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Blood Group</th><th>Organ Needed</th><th>Medical Info</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% if (recipients.length === 0) { %>
+            <tr><td colspan="7" class="no-data">No pending recipient registrations</td></tr>
+          <% } %>
+          <% recipients.forEach((r, i) => { %>
+          <tr>
+            <td><%= i+1 %></td>
+            <td><strong><%= r.name %></strong></td>
+            <td><%= r.email %></td>
+            <td><span class="badge badge-approved"><%= r.blood_group %></span></td>
+            <td><%= r.organ_needed %></td>
+            <td><%= r.medical_info %></td>
+            <td>
+              <form action="/admin/approve/recipient/<%= r.id %>" method="POST" style="display:inline">
+                <button class="btn btn-success btn-sm"><i class="fas fa-check"></i> Approve</button>
+              </form>
+              <form action="/admin/reject/recipient/<%= r.id %>" method="POST" style="display:inline">
+                <button class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Reject</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="footer">&copy; 2025 Secure Organ Donation Management System</div>
+</body>
+</html>

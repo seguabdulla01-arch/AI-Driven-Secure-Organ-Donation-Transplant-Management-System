@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Matches | Donor</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="/donor/dashboard"><i class="fas fa-user-plus"></i> Donor Portal</a>
+  <div class="nav-links">
+    <a href="/donor/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="/donor/profile"><i class="fas fa-id-card"></i> Profile</a>
+    <a href="/donor/consents"><i class="fas fa-file-signature"></i> Consents</a>
+    <a href="/donor/matches" class="active"><i class="fas fa-people-arrows"></i> Matches</a>
+    <a href="/donor/logout" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</nav>
+<div class="content-area">
+  <div class="page-title"><i class="fas fa-people-arrows"></i> My Matches</div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Recipient Name</th><th>Hospital</th><th>Match Date</th><th>Status</th></tr></thead>
+        <tbody>
+          <% if (matches.length === 0) { %><tr><td colspan="5" class="no-data">No matches found yet.</td></tr><% } %>
+          <% matches.forEach((m,i) => { %>
+          <tr>
+            <td><%= i+1 %></td>
+            <td><strong><%= m.recipient_name %></strong></td>
+            <td><%= m.hospital_name %></td>
+            <td><%= new Date(m.match_date).toLocaleDateString() %></td>
+            <td><span class="badge badge-<%= m.status %>"><%= m.status %></span></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="footer">&copy; 2025 Secure Organ Donation Management System</div>
+</body>
+</html>

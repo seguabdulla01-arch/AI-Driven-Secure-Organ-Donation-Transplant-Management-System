@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Organ Donation System</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="/admin/dashboard"><i class="fas fa-shield-alt"></i> Admin Panel</a>
+  <div class="nav-links">
+    <a href="/admin/pending"><i class="fas fa-clock"></i> Pending</a>
+    <a href="/admin/donors"><i class="fas fa-user-plus"></i> Donors</a>
+    <a href="/admin/recipients"><i class="fas fa-user"></i> Recipients</a>
+    <a href="/admin/hospitals"><i class="fas fa-hospital"></i> Hospitals</a>
+    <a href="/admin/consents"><i class="fas fa-file-signature"></i> Consents</a>
+    <a href="/admin/matches"><i class="fas fa-people-arrows"></i> Matches</a>
+    <a href="/admin/logout" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</nav>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon"><i class="fas fa-user-plus"></i></div>
+    <div class="stat-number"><%= stats.donors %></div>
+    <div class="stat-label">Total Donors</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon"><i class="fas fa-user"></i></div>
+    <div class="stat-number"><%= stats.recipients %></div>
+    <div class="stat-label">Total Recipients</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon"><i class="fas fa-hospital"></i></div>
+    <div class="stat-number"><%= stats.hospitals %></div>
+    <div class="stat-label">Total Hospitals</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+    <div class="stat-number"><%= stats.pending %></div>
+    <div class="stat-label">Pending Approvals</div>
+  </div>
+</div>
+
+<div class="content-area">
+  <div class="info-box">
+    <h4><i class="fas fa-info-circle"></i> About Admin Module</h4>
+    <p>The Admin Module allows you to oversee the entire Organ Donation System. From approving donor and recipient registrations, managing hospitals, and monitoring consent forms to tracking matches and generating reports — this dashboard provides full control with quick insights from the summary cards above.</p>
+  </div>
+</div>
+
+<div class="footer">&copy; 2025 Secure Organ Donation Management System</div>
+</body>
+</html>

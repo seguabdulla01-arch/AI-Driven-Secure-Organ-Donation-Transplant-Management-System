@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="/hospital/dashboard"><i class="fas fa-hospital"></i> Hospital Panel</a>
+  <div class="nav-links">
+    <a href="/hospital/dashboard" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="/hospital/profile"><i class="fas fa-id-card"></i> Profile</a>
+    <a href="/hospital/consents"><i class="fas fa-file-signature"></i> Consents</a>
+    <a href="/hospital/matches"><i class="fas fa-people-arrows"></i> Matches</a>
+    <a href="/hospital/history"><i class="fas fa-history"></i> History</a>
+    <a href="/hospital/logout" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</nav>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon"><i class="fas fa-user-plus"></i></div>
+    <div class="stat-number"><%= stats.donors %></div>
+    <div class="stat-label">Donors</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon"><i class="fas fa-user"></i></div>
+    <div class="stat-number"><%= stats.recipients %></div>
+    <div class="stat-label">Recipients</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon"><i class="fas fa-people-arrows"></i></div>
+    <div class="stat-number"><%= stats.matches %></div>
+    <div class="stat-label">Total Matches</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon"><i class="fas fa-file-signature"></i></div>
+    <div class="stat-number"><%= stats.pendingConsents %></div>
+    <div class="stat-label">Pending Consents</div>
+  </div>
+</div>
+
+<div class="content-area">
+  <div class="info-box">
+    <h4><i class="fas fa-info-circle"></i> Welcome, <%= hospital.name %></h4>
+    <p>Manage donor consents, view compatible donor-recipient matches, and maintain transplant history. Use the navigation above to access each module.</p>
+  </div>
+</div>
+<div class="footer">&copy; 2025 Secure Organ Donation Management System</div>
+</body>
+</html>

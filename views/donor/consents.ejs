@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Consents | Donor</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="/donor/dashboard"><i class="fas fa-user-plus"></i> Donor Portal</a>
+  <div class="nav-links">
+    <a href="/donor/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="/donor/profile"><i class="fas fa-id-card"></i> Profile</a>
+    <a href="/donor/consents" class="active"><i class="fas fa-file-signature"></i> Consents</a>
+    <a href="/donor/matches"><i class="fas fa-people-arrows"></i> Matches</a>
+    <a href="/donor/logout" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</nav>
+<div class="content-area">
+  <div class="page-title"><i class="fas fa-file-signature"></i> My Consents</div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Consent ID</th><th>Hospital</th><th>Status</th><th>Date</th></tr></thead>
+        <tbody>
+          <% if (consents.length === 0) { %><tr><td colspan="5" class="no-data">No consents found. Register with a hospital to give consent.</td></tr><% } %>
+          <% consents.forEach((c,i) => { %>
+          <tr>
+            <td><%= i+1 %></td>
+            <td>#<%= c.id %></td>
+            <td><strong><%= c.hospital_name %></strong></td>
+            <td><span class="badge badge-<%= c.status %>"><%= c.status.toUpperCase() %></span></td>
+            <td><%= new Date(c.created_at).toLocaleDateString() %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="footer">&copy; 2025 Secure Organ Donation Management System</div>
+</body>
+</html>

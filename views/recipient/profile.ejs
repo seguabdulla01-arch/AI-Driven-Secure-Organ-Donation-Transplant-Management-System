@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipient Profile</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="/recipient/dashboard"><i class="fas fa-user"></i> Recipient Portal</a>
+  <div class="nav-links">
+    <a href="/recipient/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="/recipient/profile" class="active"><i class="fas fa-id-card"></i> Profile</a>
+    <a href="/recipient/matches"><i class="fas fa-people-arrows"></i> Matches</a>
+    <a href="/recipient/history"><i class="fas fa-history"></i> History</a>
+    <a href="/recipient/logout" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</nav>
+<div class="auth-wrapper">
+  <div class="card" style="max-width:520px;width:100%;padding:38px">
+    <h2 style="text-align:center;color:#16a085;margin-bottom:24px"><i class="fas fa-user"></i> My Profile</h2>
+    <% if (success && success.length) { %><div class="alert alert-success"><%= success %></div><% } %>
+    <table class="profile-table">
+      <tr><td>Name</td><td><%= profile.name %></td></tr>
+      <tr><td>Email</td><td><%= profile.email %></td></tr>
+      <tr><td>Phone</td><td><%= profile.phone %></td></tr>
+      <tr><td>Blood Group</td><td><span class="badge badge-approved"><%= profile.blood_group %></span></td></tr>
+      <tr><td>Organ Needed</td><td><%= profile.organ_needed %></td></tr>
+      <tr><td>Medical Info</td><td><%= profile.medical_info %></td></tr>
+      <tr><td>Status</td><td><span class="badge badge-<%= profile.status %>"><%= profile.status %></span></td></tr>
+    </table>
+    <div style="text-align:center;margin-top:16px">
+      <small style="color:#999"><i class="fas fa-lock"></i> Your data is encrypted with AES-256</small>
+    </div>
+  </div>
+</div>
+<div class="footer">&copy; 2025 Secure Organ Donation Management System</div>
+</body>
+</html>

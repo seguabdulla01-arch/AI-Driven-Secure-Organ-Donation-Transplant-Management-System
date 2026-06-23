@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consents | Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="/admin/dashboard"><i class="fas fa-shield-alt"></i> Admin Panel</a>
+  <div class="nav-links">
+    <a href="/admin/pending"><i class="fas fa-clock"></i> Pending</a>
+    <a href="/admin/donors"><i class="fas fa-user-plus"></i> Donors</a>
+    <a href="/admin/recipients"><i class="fas fa-user"></i> Recipients</a>
+    <a href="/admin/hospitals"><i class="fas fa-hospital"></i> Hospitals</a>
+    <a href="/admin/consents" class="active"><i class="fas fa-file-signature"></i> Consents</a>
+    <a href="/admin/matches"><i class="fas fa-people-arrows"></i> Matches</a>
+    <a href="/admin/logout" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</nav>
+<div class="content-area">
+  <div class="page-title"><i class="fas fa-file-signature"></i> All Donor Consents</div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Consent ID</th><th>Donor Name</th><th>Hospital</th><th>Status</th></tr></thead>
+        <tbody>
+          <% if (consents.length === 0) { %><tr><td colspan="5" class="no-data">No consents found</td></tr><% } %>
+          <% consents.forEach((c,i) => { %>
+          <tr>
+            <td><%= i+1 %></td>
+            <td>#<%= c.id %></td>
+            <td><strong><%= c.donor_name %></strong></td>
+            <td><%= c.hospital_name %></td>
+            <td><span class="badge badge-<%= c.status %>"><%= c.status %></span></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="footer">&copy; 2025 Secure Organ Donation Management System</div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Organ Donation System</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="hero-section">
+  <h1><i class="fas fa-heartbeat" style="color:#e74c3c"></i> Organ Donation System</h1>
+  <p>Connecting donors and recipients through a secure, encrypted platform</p>
+  <div class="security-badge">
+    <i class="fas fa-lock"></i> AES-256 Encrypted | Maximum Security
+  </div>
+
+  <div class="role-cards">
+    <div class="role-card">
+      <div class="role-icon"><i class="fas fa-user-plus" style="color:#1abc9c"></i></div>
+      <h3>Donor</h3>
+      <p>Register or Login as Donor</p>
+      <a href="/donor/login" class="btn btn-primary btn-block">Login</a>
+      <br>
+      <a href="/donor/register" class="btn btn-outline btn-block btn-sm">Register</a>
+    </div>
+
+    <div class="role-card">
+      <div class="role-icon"><i class="fas fa-user" style="color:#3498db"></i></div>
+      <h3>Recipient</h3>
+      <p>Register or Login as Recipient</p>
+      <a href="/recipient/login" class="btn btn-primary btn-block">Login</a>
+      <br>
+      <a href="/recipient/register" class="btn btn-outline btn-block btn-sm">Register</a>
+    </div>
+
+    <div class="role-card">
+      <div class="role-icon"><i class="fas fa-hospital" style="color:#9b59b6"></i></div>
+      <h3>Hospital</h3>
+      <p>Register or Login as Hospital</p>
+      <a href="/hospital/login" class="btn btn-primary btn-block">Login</a>
+      <br>
+      <a href="/hospital/register" class="btn btn-outline btn-block btn-sm">Register</a>
+    </div>
+
+    <div class="role-card">
+      <div class="role-icon"><i class="fas fa-user-shield" style="color:#e67e22"></i></div>
+      <h3>Admin</h3>
+      <p>Login as Admin</p>
+      <a href="/admin/login" class="btn btn-primary btn-block">Login</a>
+    </div>
+  </div>
+</div>
+
+<div class="why-aes">
+  <h2><i class="fas fa-shield-alt" style="color:#1abc9c"></i> Why AES Encryption?</h2>
+  <div class="aes-grid">
+    <div class="aes-card">
+      <i class="fas fa-lock"></i>
+      <h4>End-to-End Security</h4>
+      <p>All donor and recipient sensitive data (name, organ info, etc.) is encrypted using AES-256 before storage.</p>
+    </div>
+    <div class="aes-card">
+      <i class="fas fa-database"></i>
+      <h4>Secure Database</h4>
+      <p>Even if the database is compromised, encrypted data remains unreadable without the secret key.</p>
+    </div>
+    <div class="aes-card">
+      <i class="fas fa-certificate"></i>
+      <h4>Trusted Standard</h4>
+      <p>AES is the global encryption standard approved by governments and used in financial systems.</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  &copy; 2025 Secure Organ Donation Management System | Built with Node.js + AES-256
+</div>
+
+</body>
+</html>

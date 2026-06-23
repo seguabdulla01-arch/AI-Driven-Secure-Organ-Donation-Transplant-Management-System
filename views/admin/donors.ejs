@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Donors | Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="/admin/dashboard"><i class="fas fa-shield-alt"></i> Admin Panel</a>
+  <div class="nav-links">
+    <a href="/admin/pending"><i class="fas fa-clock"></i> Pending</a>
+    <a href="/admin/donors" class="active"><i class="fas fa-user-plus"></i> Donors</a>
+    <a href="/admin/recipients"><i class="fas fa-user"></i> Recipients</a>
+    <a href="/admin/hospitals"><i class="fas fa-hospital"></i> Hospitals</a>
+    <a href="/admin/consents"><i class="fas fa-file-signature"></i> Consents</a>
+    <a href="/admin/matches"><i class="fas fa-people-arrows"></i> Matches</a>
+    <a href="/admin/logout" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</nav>
+<div class="content-area">
+  <div class="page-title"><i class="fas fa-user-plus"></i> All Donors</div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Blood Group</th><th>Organ</th><th>Medical Info</th><th>Status</th></tr></thead>
+        <tbody>
+          <% if (donors.length === 0) { %><tr><td colspan="8" class="no-data">No donors registered yet</td></tr><% } %>
+          <% donors.forEach((d,i) => { %>
+          <tr>
+            <td><%= i+1 %></td>
+            <td><strong><%= d.name %></strong></td>
+            <td><%= d.email %></td>
+            <td><%= d.phone %></td>
+            <td><span class="badge badge-approved"><%= d.blood_group %></span></td>
+            <td><%= d.organ_to_donate %></td>
+            <td><%= d.medical_info %></td>
+            <td><span class="badge badge-<%= d.status %>"><%= d.status %></span></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="footer">&copy; 2025 Secure Organ Donation Management System</div>
+</body>
+</html>

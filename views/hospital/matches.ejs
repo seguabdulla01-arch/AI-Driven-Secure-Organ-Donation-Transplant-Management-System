@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pending Matches | Hospital</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="/hospital/dashboard"><i class="fas fa-hospital"></i> Hospital Panel</a>
+  <div class="nav-links">
+    <a href="/hospital/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="/hospital/profile"><i class="fas fa-id-card"></i> Profile</a>
+    <a href="/hospital/consents"><i class="fas fa-file-signature"></i> Consents</a>
+    <a href="/hospital/matches" class="active"><i class="fas fa-people-arrows"></i> Matches</a>
+    <a href="/hospital/history"><i class="fas fa-history"></i> History</a>
+    <a href="/hospital/logout" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</nav>
+<div class="content-area">
+  <% if (success && success.length) { %><div class="alert alert-success"><%= success %></div><% } %>
+  <div class="page-title"><i class="fas fa-people-arrows"></i> Pending Matches</div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th><i class="fas fa-user-plus"></i> Donor Name</th>
+            <th>Donor Blood Group</th>
+            <th>Donor Organ</th>
+            <th>Donor Medical Info</th>
+            <th><i class="fas fa-user"></i> Recipient Name</th>
+            <th>Recipient Blood Group</th>
+            <th>Recipient Organ</th>
+            <th>Recipient Medical Info</th>
+            <th>Consent Status</th>
+            <th><i class="fas fa-check"></i> Approve</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (pairs.length === 0) { %><tr><td colspan="10" class="no-data">No compatible matches found. Ensure donors and recipients share the same blood group and organ type, and consents are given.</td></tr><% } %>
+          <% pairs.forEach((p) => { %>
+          <tr>
+            <td><strong><i class="fas fa-user"></i> <%= p.donor_name %></strong></td>
+            <td><span class="badge badge-approved"><%= p.donor_blood %></span></td>
+            <td><%= p.organ_to_donate %></td>
+            <td><%= p.donor_medical %></td>
+            <td><strong><i class="fas fa-user"></i> <%= p.recipient_name %></strong></td>
+            <td><span class="badge badge-approved"><%= p.recipient_blood %></span></td>
+            <td><%= p.organ_needed %></td>
+            <td><%= p.recipient_medical %></td>
+            <td><span class="badge badge-<%= p.consent_status %>"><%= p.consent_status.toUpperCase() %></span></td>
+            <td>
+              <% if (!p.match_id) { %>
+              <form action="/hospital/matches/approve" method="POST">
+                <input type="hidden" name="donor_id" value="<%= p.donor_id %>">
+                <input type="hidden" name="recipient_id" value="<%= p.recipient_id %>">
+                <button class="btn btn-success btn-sm"><i class="fas fa-check"></i> Approve</button>
+              </form>
+              <% } else { %>
+              <span class="badge badge-approved">MATCHED</span>
+              <% } %>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="footer">&copy; 2025 Secure Organ Donation Management System</div>
+</body>
+</html>
